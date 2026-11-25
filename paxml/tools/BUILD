@@ -15,7 +15,7 @@
 
 # Tools and utilities for Pax users.
 
-load("//paxml:paxml.bzl", "pytype_strict_library")
+load("@rules_python//python:py_library.bzl", "py_library")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
 package(
@@ -25,9 +25,10 @@ package(
 
 licenses(["notice"])
 
-pytype_strict_library(
+py_library(
     name = "dump_input_specs_lib",
     srcs = ["dump_input_specs_lib.py"],
+    type_checking = True,
     deps = [
         # Implicit absl.logging dependency.
         # Implicit jax dependency.
@@ -46,9 +47,10 @@ exports_files([
     "validate_config.py",
 ])
 
-pytype_strict_library(
+py_library(
     name = "validate_config_lib",
     srcs = ["validate_config_lib.py"],
+    type_checking = True,
     deps = [
         # Implicit absl.app dependency.
         # Implicit absl.flags dependency.
@@ -64,9 +66,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "dump_hparams_lib",
     srcs = ["dump_hparams_lib.py"],
+    type_checking = True,
     deps = [
         # Implicit absl.app dependency.
         # Implicit absl.flags dependency.

@@ -17,7 +17,7 @@
 #   Vision modeling-specific libraries and model configurations
 
 load("@rules_python//python:defs.bzl", "py_test")
-load("//paxml:paxml.bzl", "pytype_strict_library")
+load("@rules_python//python:py_library.bzl", "py_library")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
 licenses(["notice"])
@@ -27,12 +27,13 @@ package(
     default_visibility = JAX_VISIBILITY,
 )
 
-pytype_strict_library(
+py_library(
     name = "input_generator",
     srcs = [
         "input_generator.py",
         "resnet_preprocessing.py",
     ],
+    type_checking = True,
     deps = [
         # Implicit absl.logging dependency.
         # Implicit tensorflow_no_contrib dependency.

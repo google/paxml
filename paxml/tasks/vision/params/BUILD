@@ -16,8 +16,8 @@
 # Description:
 #   Vision modeling model configurations.
 
-load("//paxml:paxml.bzl", "pytype_library")
 # Import for Google-internal testing code.
+load("@rules_python//python:py_library.bzl", "py_library")
 load("//paxml:build_defs.bzl", "pax_targets")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
@@ -28,11 +28,13 @@ package(
 
 licenses(["notice"])
 
-pytype_library(
+py_library(
     name = "params",
     srcs = [
         "imagenet_resnets.py",
     ],
+    strict_deps = False,
+    type_checking = True,
     deps = [
         # Implicit absl.flags dependency.
         # Implicit jax dependency.
@@ -52,9 +54,11 @@ pytype_library(
     ],
 )
 
-pytype_library(
+py_library(
     name = "mnist",
     srcs = ["mnist.py"],
+    strict_deps = False,
+    type_checking = True,
     deps = [
         # Implicit jax dependency.
         "//paxml:base_experiment",

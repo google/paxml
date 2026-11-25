@@ -16,16 +16,18 @@
 # Description:
 #   Language modeling-specific libraries and model configurations
 
-load("//paxml:paxml.bzl", "pytype_strict_library", "pytype_strict_test")
+load("@rules_python//python:py_library.bzl", "py_library")
+load("@rules_python//python:py_test.bzl", "py_test")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
 package(default_visibility = JAX_VISIBILITY)
 
 licenses(["notice"])
 
-pytype_strict_library(
+py_library(
     name = "input_generator",
     srcs = ["input_generator.py"],
+    type_checking = True,
     deps = [
         # Implicit absl.logging dependency.
         # Implicit jax dependency.
@@ -37,9 +39,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "model_params",
     srcs = ["model_params.py"],
+    type_checking = True,
     deps = [
         # Implicit fiddle dependency.
         # Implicit jax dependency.
@@ -68,10 +71,11 @@ filegroup(
     srcs = glob(["testdata/*"]),
 )
 
-pytype_strict_test(
+py_test(
     name = "input_generator_test",
     srcs = ["input_generator_test.py"],
     data = [":testdata"],
+    type_checking = True,
     deps = [
         ":input_generator",
         # Implicit absl.testing.absltest.absltest dependency.

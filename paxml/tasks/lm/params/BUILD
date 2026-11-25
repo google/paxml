@@ -16,8 +16,8 @@
 # Description:
 #   Language modeling model configurations.
 
-load("//paxml:paxml.bzl", "pytype_library")
 load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_python//python:py_library.bzl", "py_library")
 load("//paxml:build_defs.bzl", "pax_targets")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
@@ -28,7 +28,7 @@ package(
 
 licenses(["notice"])
 
-pytype_library(
+py_library(
     name = "params",
     srcs = [
         "bert.py",
@@ -37,7 +37,9 @@ pytype_library(
         "lm_cloud.py",
         "optimal_scaling.py",
     ],
+    strict_deps = False,
     tags = ["keep_dep"],
+    type_checking = True,
     deps = [
         ":lm_cloud",
         # Implicit absl.logging dependency.
@@ -65,12 +67,14 @@ pytype_library(
     ],
 )
 
-pytype_library(
+py_library(
     name = "nvidia",
     srcs = [
         "nvidia.py",
     ],
+    strict_deps = False,
     tags = ["keep_dep"],
+    type_checking = True,
     deps = [
         ":lm_cloud",
         ":params",
@@ -93,11 +97,13 @@ pytype_library(
     ],
 )
 
-pytype_library(
+py_library(
     name = "lm_cloud",
     srcs = [
         "lm_cloud.py",
     ],
+    strict_deps = False,
+    type_checking = True,
     deps = [
         # Implicit absl.logging dependency.
         # Implicit jax dependency.

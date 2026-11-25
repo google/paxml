@@ -15,7 +15,8 @@
 
 # Fiddle-related tooling for Pax experiments.
 
-load("//paxml:paxml.bzl", "pytype_strict_library", "pytype_strict_test")
+load("@rules_python//python:py_library.bzl", "py_library")
+load("@rules_python//python:py_test.bzl", "py_test")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
 package(
@@ -25,9 +26,10 @@ package(
 
 licenses(["notice"])
 
-pytype_strict_library(
+py_library(
     name = "codegen",
     srcs = ["codegen.py"],
+    type_checking = True,
     deps = [
         ":codegen_external_init_checkpoint_fns",
         ":codegen_highlevel_parameterization",
@@ -57,18 +59,20 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "codegen_tracer",
     srcs = ["codegen_tracer.py"],
+    type_checking = True,
     deps = [
         # Implicit fiddle.daglish dependency.
         "//paxml:base_experiment",
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "remove_sharding",
     srcs = ["remove_sharding.py"],
+    type_checking = True,
     deps = [
         # Implicit fiddle dependency.
         # Implicit fiddle.daglish dependency.
@@ -77,9 +81,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "test_fixtures",
     srcs = ["test_fixtures.py"],
+    type_checking = True,
     deps = [
         # Implicit jax dependency.
         "//paxml:base_experiment",
@@ -94,18 +99,20 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "codegen_pax_code_ir",
     srcs = ["codegen_pax_code_ir.py"],
+    type_checking = True,
     deps = [
         # Implicit fiddle._src.codegen.auto_config.code_ir dependency.
         # Implicit libcst dependency.
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "codegen_external_init_checkpoint_fns",
     srcs = ["codegen_external_init_checkpoint_fns.py"],
+    type_checking = True,
     deps = [
         ":codegen_pax_code_ir",
         # Implicit fiddle dependency.
@@ -118,18 +125,20 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "unshare_sharding",
     srcs = ["unshare_sharding.py"],
+    type_checking = True,
     deps = [
         ":remove_sharding",
         # Implicit fiddle.daglish dependency.
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "convert_seqio_task_objects",
     srcs = ["convert_seqio_task_objects.py"],
+    type_checking = True,
     deps = [
         # Implicit fiddle.daglish dependency.
         "//praxis:pax_fiddle",
@@ -137,9 +146,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "config_normalization",
     srcs = ["config_normalization.py"],
+    type_checking = True,
     deps = [
         ":convert_seqio_task_objects",
         ":remove_sharding",
@@ -155,9 +165,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "make_parameterized_experiment",
     srcs = ["make_parameterized_experiment.py"],
+    type_checking = True,
     deps = [
         ":config_normalization",
         "//paxml:base_experiment",
@@ -166,9 +177,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "codegen_highlevel_parameterization",
     srcs = ["codegen_highlevel_parameterization.py"],
+    type_checking = True,
     deps = [
         ":codegen_pax_code_ir",
         # Implicit fiddle.daglish dependency.
@@ -177,9 +189,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "codegen_highlevel_parameterization_test",
     srcs = ["codegen_highlevel_parameterization_test.py"],
+    type_checking = True,
     deps = [
         ":codegen",
         ":codegen_highlevel_parameterization",
@@ -189,9 +202,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "codegen_sharding",
     srcs = ["codegen_sharding.py"],
+    type_checking = True,
     deps = [
         ":codegen_pax_code_ir",
         ":remove_sharding",
@@ -205,9 +219,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "graphviz_utils",
     srcs = ["graphviz_utils.py"],
+    type_checking = True,
     deps = [
         ":config_normalization",
         # Implicit fiddle.graphviz dependency.
@@ -215,9 +230,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "graphviz_utils_test",
     srcs = ["graphviz_utils_test.py"],
+    type_checking = True,
     deps = [
         ":graphviz_utils",
         ":test_fixtures",
@@ -225,9 +241,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_library(
+py_library(
     name = "wrap_nested_maps",
     srcs = ["wrap_nested_maps.py"],
+    type_checking = True,
     deps = [
         # Implicit fiddle.daglish dependency.
         "//paxml/experimental:nested_map_config_helper",
@@ -236,9 +253,10 @@ pytype_strict_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "wrap_nested_maps_test",
     srcs = ["wrap_nested_maps_test.py"],
+    type_checking = True,
     deps = [
         ":wrap_nested_maps",
         # Implicit absl.testing.absltest.absltest dependency.
@@ -249,9 +267,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "config_normalization_test",
     srcs = ["config_normalization_test.py"],
+    type_checking = True,
     deps = [
         ":config_normalization",
         ":make_parameterized_experiment",
@@ -264,9 +283,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "convert_seqio_task_objects_test",
     srcs = ["convert_seqio_task_objects_test.py"],
+    type_checking = True,
     deps = [
         ":convert_seqio_task_objects",
         # Implicit absl.testing.absltest.absltest dependency.
@@ -277,9 +297,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "unshare_sharding_test",
     srcs = ["unshare_sharding_test.py"],
+    type_checking = True,
     deps = [
         ":unshare_sharding",
         # Implicit absl.testing.absltest.absltest dependency.
@@ -288,9 +309,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "codegen_external_init_checkpoint_fns_test",
     srcs = ["codegen_external_init_checkpoint_fns_test.py"],
+    type_checking = True,
     deps = [
         ":codegen_external_init_checkpoint_fns",
         ":codegen_pax_code_ir",
@@ -302,9 +324,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "remove_sharding_test",
     srcs = ["remove_sharding_test.py"],
+    type_checking = True,
     deps = [
         ":remove_sharding",
         # Implicit absl.testing.absltest.absltest dependency.
@@ -315,9 +338,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "codegen_tracer_test",
     srcs = ["codegen_tracer_test.py"],
+    type_checking = True,
     deps = [
         ":codegen_tracer",
         # Implicit absl.testing.absltest.absltest dependency.
@@ -332,10 +356,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "codegen_test",
     srcs = ["codegen_test.py"],
     tags = ["fast_and_reliable_fiddle_integration_test"],
+    type_checking = True,
     deps = [
         ":codegen",
         ":codegen_tracer",
